@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>📇 Contact Book</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="header">
+    <input type="text" id="searchInput" placeholder="🔍 Search contact...">
+  </div>
+
+  <div class="contact-list">
+    {% for contact in contacts %}
+      <div class="contact-card">
+        <div class="icon-circle">
+          {{ contact.first_name[0]|upper }}
+        </div>
+        <div class="details">
+          <h3>{{ contact.first_name }} {{ contact.surname }}</h3>
+          <p>📞 {{ contact.phone }}</p>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+
+  <a href="{{ url_for('add_page') }}" class="floating-add-btn">➕</a>
+</body>
+</html>
